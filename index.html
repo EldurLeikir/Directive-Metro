@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directive: Metro</title>
+<meta name="claude:search" content="Dark website for the Directive: Metro indie mod series, with Home, News, Mods and Teasers pages. Visitors follow icon links to ModDB and YouTube.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* layout: sticky nav, full-width hero, card grids */
+:root{color-scheme:dark;--bg:#141414;--panel:#1f1f1f;--line:#3f3f3f;--fg:#ffffff;--dim:#cfe8ff;--blue:#00e1ff;--amber:#00ffff;
+--head:"Chakra Petch",sans-serif;--text:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--text)}
+.wrap{max-width:1080px;margin:auto;padding-left:16px;padding-right:16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-block:10px}
+.brand{font:700 1.15rem var(--head);letter-spacing:.08em;color:var(--fg);text-decoration:none} .brand i{color:var(--blue);font-style:normal}
+nav{display:flex;gap:2px}
+nav a{display:flex;gap:6px;align-items:center;padding:8px 10px;color:var(--dim);text-decoration:none;border-bottom:2px solid transparent;font-weight:600;font-size:.9rem}
+nav a[aria-current]{color:var(--blue);border-color:var(--blue)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);color:var(--blue);background:var(--panel)}
+.ib:hover{border-color:var(--blue);background:#000000} a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,5rem);text-transform:uppercase} h2{font-size:1.8rem;margin-top:48px}
+p{margin:0 0 .8em;max-width:65ch}
+.tag{color:var(--amber);font:500 .8rem var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.slot{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#111821 0 14px,#141d28 14px 28px);display:grid;place-items:center;text-align:center;color:var(--dim);font-size:.85rem;overflow:hidden}
+.slot b{display:block;font-weight:400;color:var(--blue)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero>.slot{position:absolute;inset:0;aspect-ratio:auto;place-items:start end;padding:16px}
+.hero>.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090d12 25%,#090d1200 85%),linear-gradient(0deg,#090d12,#090d1200 50%)}
+.hero .wrap{position:relative;padding-block:110px 48px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{margin:0;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1} .body .row{margin-top:auto}
+.item{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;padding-block:24px;border-bottom:1px solid var(--line);align-items:start}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} .faces .slot{aspect-ratio:3/4}
+main{padding-bottom:64px;min-height:60vh}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:.9rem} footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+@media(max-width:700px){.grid,.item{grid-template-columns:minmax(0,1fr)}.faces{grid-template-columns:repeat(2,minmax(0,1fr))}nav span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#home">DIRECTIVE:<i> METRO</i></a><nav aria-label="Pages"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><span>Home</span></a><a href="#news" data-v="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 12.5h7M7 16h4"/></svg><span>News</span></a><a href="#mods" data-v="mods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Mods</span></a><a href="#teasers" data-v="teasers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Teasers</span></a></nav></div></header>
+<main>
+
+<section data-page="home">
+<div class="hero"><div class="slot "><span>Hero: Unit 82 in City 14<b>hero.jpg</b></span><img src="hero.jpg" alt="" onerror="this.remove()"></div>
+<div class="wrap"><h1>Directive:<br>Metro</h1>
+<p>An indie Source engine mod series that puts you in the boots of a Combine Metrocop called 8235. tactical combat, Xen-infested city survival and custom modular radio dialogue.</p>
+<div class="row"><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube channel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a><a class="ib" href="https://www.moddb.com/mods/directive-metro-1-remake" target="_blank" rel="noopener" aria-label="Remake on ModDB" title="Remake on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a><a class="ib" href="https://www.moddb.com/members/directive-metro-team" target="_blank" rel="noopener" aria-label="Team on ModDB" title="Team on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.700 3.500 5.500"/></svg></a></div></div></div>
+<div class="wrap"><p class="tag" style="margin-top:48px">In development, targeting early 2027</p><h2 style="margin-top:4px">Directive: Metro 1 Remake</h2>
+<div class="grid"><div class="slot "><span>Remake key art<b>remake.jpg</b></span><img src="remake.jpg" alt="" onerror="this.remove()"></div><div><p>A rebel group called Zen shoots down your squad's truck. Alone in City 14, 82 has to fight his way to a Combine relay tower and call for help.</p><p>This is a ground-up overhaul of the first game.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/directive-metro-1-remake/news/announcing-directive-metro-remake" target="_blank" rel="noopener" aria-label="Read the Remake announcement" title="Read the Remake announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a></div></div></div>
+</section>
+
+<section data-page="news" hidden><div class="wrap"><h2>News</h2>
+<article class="item"><div class="slot "><span>News image<b>news-xmas.jpg</b></span><img src="news-xmas.jpg" alt="" onerror="this.remove()"></div><div><p class="tag">Seasonal</p><h3>The Christmas horde-defense map</h3><p>Seasonal bonus content from the team: hold your ground against the horde. Merry Christmas from Directive: Metro.</p><div class="row"></div></div></article>
+<article class="item"><div class="slot "><span>News image<b>news-remake.jpg</b></span><img src="news-remake.jpg" alt="" onerror="this.remove()"></div><div><p class="tag">Newest article</p><h3>Announcing Directive: Metro Remake</h3><p>The first game is being rebuilt from the ground up, with release targeted for early 2027.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/directive-metro-1-remake/news/announcing-directive-metro-remake" target="_blank" rel="noopener" aria-label="Read the announcement on ModDB" title="Read the announcement on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a></div></div></article>
+<article class="item"><div class="slot "><span>News image<b>news-patch.jpg</b></span><img src="news-patch.jpg" alt="" onerror="this.remove()"></div><div><p class="tag">Patch</p><h3>Directive: Metro 1, Patch 2.2</h3><p>A video showcase of the patch for the original mod.</p><div class="row"><a class="ib" href="https://www.youtube.com/watch?v=b1AzWM_KcMg" target="_blank" rel="noopener" aria-label="Watch the Patch 2.2 video" title="Watch the Patch 2.2 video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div></article>
+<article class="item"><div class="slot "><span>News image<b>news-dm2.jpg</b></span><img src="news-dm2.jpg" alt="" onerror="this.remove()"></div><div><p class="tag">Sequel</p><h3>Directive: Metro 2 demo</h3><p>The sequel has previously had a playable demo.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/d-me2" target="_blank" rel="noopener" aria-label="Directive: Metro 2 on ModDB" title="Directive: Metro 2 on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a></div></div></article>
+</div></section>
+
+<section data-page="mods" hidden><div class="wrap"><h2>Our mods</h2><div class="grid">
+<article class="card"><div class="slot "><span>Directive: Metro 1 Remake art<b>mod-remake.jpg</b></span><img src="mod-remake.jpg" alt="" onerror="this.remove()"></div><div class="body"><p class="tag">Early 2027</p><h3>Directive: Metro 1 Remake</h3><p>82 is stranded in City 14 and fighting toward a relay tower.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/directive-metro-1-remake" target="_blank" rel="noopener" aria-label="Directive: Metro 1 Remake on ModDB" title="Directive: Metro 1 Remake on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="Directive: Metro on YouTube" title="Directive: Metro on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div></article>
+<article class="card"><div class="slot "><span>Directive: Metro art<b>mod-dm1.jpg</b></span><img src="mod-dm1.jpg" alt="" onerror="this.remove()"></div><div class="body"><p class="tag">Released, Patch 2.2</p><h3>Directive: Metro</h3><p>The original campaign. Unit 82 is left alone in City 10 after a deadly ambush. Requires Entropy: Zero.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/directive-metro" target="_blank" rel="noopener" aria-label="Directive: Metro on ModDB" title="Directive: Metro on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="Directive: Metro on YouTube" title="Directive: Metro on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div></article>
+<article class="card"><div class="slot "><span>Directive: Metro 2 art<b>mod-dm2.jpg</b></span><img src="mod-dm2.jpg" alt="" onerror="this.remove()"></div><div class="body"><p class="tag">Demo released</p><h3>Directive: Metro 2</h3><p>The sequel in the Combine Civil Protection series.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/d-me2" target="_blank" rel="noopener" aria-label="Directive: Metro 2 on ModDB" title="Directive: Metro 2 on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="Directive: Metro on YouTube" title="Directive: Metro on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div></article>
+<article class="card"><div class="slot "><span>Progenitors art<b>mod-progenitors.jpg</b></span><img src="mod-progenitors.jpg" alt="" onerror="this.remove()"></div><div class="body"><p class="tag">Fanmade</p><h3>Progenitors</h3><p>A fanmade Progenitors project. Details on its ModDB page.</p><div class="row"><a class="ib" href="https://www.moddb.com/mods/fanmade-progenitors" target="_blank" rel="noopener" aria-label="Progenitors on ModDB" title="Progenitors on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"/></svg></a><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="Directive: Metro on YouTube" title="Directive: Metro on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div></article>
+</div></div></section>
+
+<section data-page="teasers" hidden><div class="wrap"><h2>Teasers</h2><div class="grid">
+<figure class="card"><div class="slot "><span>City 14<b>teaser-2.jpg</b></span><img src="teaser-2.jpg" alt="" onerror="this.remove()"></div><figcaption class="body"><h3>City 14</h3><p>Remake teaser image coming soon.</p><div class="row"></div></figcaption></figure>
+<figure class="card"><div class="slot "><span>The relay tower<b>teaser-3.jpg</b></span><img src="teaser-3.jpg" alt="" onerror="this.remove()"></div><figcaption class="body"><h3>The relay tower</h3><p>Remake teaser image coming soon.</p><div class="row"></div></figcaption></figure>
+<figure class="card"><div class="slot "><span>Zen<b>teaser-4.jpg</b></span><img src="teaser-4.jpg" alt="" onerror="this.remove()"></div><figcaption class="body"><h3>Zen</h3><p>Remake teaser image coming soon.</p><div class="row"></div></figcaption></figure>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><p>Made by the Directive: Metro team.<br>Music by Vatn Music, with additional tracks by Julius.</p><p>Fan-made mod series. Not affiliated with Valve.</p></div>
+<div class="row"><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube channel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></a><a class="ib" href="https://www.moddb.com/members/directive-metro-team" target="_blank" rel="noopener" aria-label="Team on ModDB" title="Team on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.700 3.500 5.500"/></svg></a></div></div></footer>
+<script>
+function show(){var v=location.hash.slice(1);if(!document.querySelector('[data-page="'+v+'"]'))v='home';
+document.querySelectorAll('[data-page]').forEach(function(s){s.hidden=s.dataset.page!==v});
+document.querySelectorAll('nav a').forEach(function(a){a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
