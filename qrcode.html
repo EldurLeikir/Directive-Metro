@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="d_me_logo.svg.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Directive: Metro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* layout: sticky nav, full-width hero, card grids */
+:root{color-scheme:dark;--bg:#141414;--panel:#1f1f1f;--line:#3f3f3f;--fg:#ffffff;--dim:#cfe8ff;--blue:#00e1ff;--amber:#00ffff;
+--head:"Chakra Petch",sans-serif;--text:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--text)}
+.wrap{max-width:1080px;margin:auto;padding-left:16px;padding-right:16px}
+.info-box
+{
+  max-width:1080px;
+  margin:auto;
+  padding-left:16px;
+  padding-right:16px;
+  margin-top: 50px
+}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-block:10px}
+.brand{font:700 1.15rem var(--head);letter-spacing:.08em;color:var(--fg);text-decoration:none} .brand i{color:var(--blue);font-style:normal}
+nav{display:flex;gap:2px}
+nav a{display:flex;gap:6px;align-items:center;padding:8px 10px;color:var(--dim);text-decoration:none;border-bottom:2px solid transparent;font-weight:600;font-size:.9rem}
+nav a[aria-current]{color:var(--blue);border-color:var(--blue)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);color:var(--blue);background:var(--panel)}
+.ib:hover{border-color:var(--blue);background:#000000} a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,5rem);text-transform:uppercase} h2{font-size:1.8rem;margin-top:48px}
+p{margin:0 0 .8em;max-width:65ch}
+.tag{color:var(--amber);font:500 .8rem var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.slot{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#111821 0 14px,#141d28 14px 28px);display:grid;place-items:center;text-align:center;color:var(--dim);font-size:.85rem;overflow:hidden}
+.slot b{display:block;font-weight:400;color:var(--blue)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero>.slot{position:absolute;inset:0;aspect-ratio:auto;place-items:start end;padding:16px}
+.hero>.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090d12 25%,#090d1200 85%),linear-gradient(0deg,#090d12,#090d1200 50%)}
+.hero .wrap{position:relative;padding-block:110px 48px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{margin:0;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1} .body .row{margin-top:auto}
+.item{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;padding-block:24px;border-bottom:1px solid var(--line);align-items:start}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} .faces .slot{aspect-ratio:3/4}
+main{padding-bottom:64px;min-height:60vh}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:.9rem} footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+@media(max-width:700px){.grid,.item{grid-template-columns:minmax(0,1fr)}.faces{grid-template-columns:repeat(2,minmax(0,1fr))}nav span{display:none}}
+
+[hidden]{display:none!important}
+h2{color:var(--blue)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090d12 25%,#090d1200 85%),linear-gradient(0deg,#090d12,#090d1200 50%)}
+.hero .wrap{z-index:1;padding-block:80px 40px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:32px}
+label{font:500 .8rem var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+input{flex:1 1 220px;max-width:360px;height:44px;padding:0 12px;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:inherit}
+button{height:44px;padding:0 20px;background:var(--panel);border:1px solid var(--line);color:var(--blue);font:700 .9rem var(--head);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+button:hover{border-color:var(--blue);background:#000}
+input:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#status{color:var(--dim);margin-top:12px;min-height:1.6em}
+#info{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--blue)}
+#info h2{margin-top:0} #info p{font-size:1.2rem}
+#info img{display:block;max-width:100%;height:auto}
+#info audio{width:100%;max-width:420px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">DIRECTIVE:<i> METRO</i></a></div></header>
+<main>
+<div class="hero"><img src="hero.jpg" alt="" onerror="this.remove()">
+<div class="wrap"><h1>Directive:<br>Metro</h1><div class="row"><a class="ib" href="https://www.youtube.com/@directivemetro" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube channel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg></a><a class="ib" href="https://www.moddb.com/mods/directive-metro-1-remake" target="_blank" rel="noopener" aria-label="Remake on ModDB" title="Remake on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3a2 2 0 1 0 0 4v0h5v5h-3a2 2 0 1 0-4 0v4H4v-5h3a2 2 0 1 0 0-4H4V7h5z"></path></svg></a><a class="ib" href="https://www.moddb.com/members/directive-metro-team" target="_blank" rel="noopener" aria-label="Team on ModDB" title="Team on ModDB"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.700 3.500 5.500"></path></svg></a></div></div></div>
+
+<div class="wrap">
+<!-- For people who want to type the code instead of using the URL bar -->
+<form id="form">
+<label for="code">Code:</label>
+<input type="password" id="code" placeholder="Enter Code" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+<p id="status" role="status"></p>
+<div id="info" hidden></div>
+</div>
+</main>
+
+<script>
+// Each entry is encrypted. Only the right code can open it.
+const VAULT = [
+ {
+  "iv": "CRPwX2kgSBMbobXG",
+  "data": "FJZGy2cbo1ZPsPMuV+CxSWz20WDIxjHAOCUUJAe+fMtD6elidGG1uUqQMbTEkuq8xXGsgIefH28slLlLQIxqUKhzptE8pzkrHpglVf2Di1UsA6NF7qYBm9iWWOXTZM70AwDgnA=="
+ },
+ {
+  "iv": "gaGW73xEXdjP0+YN",
+  "data": "/HbBjJJ7/gr8CwytBc+L0U+cdEp3h+gITlSeiRzoVgjgAlTUis1/mlVy4eiPVCxVPjJ8rp1KKhU="
+ },
+ {
+  "iv": "oTUh5SSP/19h/c+q",
+  "data": "TRWCLTNGsrR7a9N/IxIHep7UXwHY7TBxK3NMypq4SVvYdfeW59hnNY7t0AafEQ27gC1DxaXsccIpqFSZX5CMnIc="
+ }
+];
+
+const info = document.getElementById('info');
+const status_ = document.getElementById('status');
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let latest = 0;
+
+async function decrypt(code){
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+  const key = await crypto.subtle.importKey('raw', hash, 'AES-GCM', false, ['decrypt']);
+  for (const v of VAULT){
+    try{
+      const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(v.iv)}, key, bytes(v.data));
+      return JSON.parse(new TextDecoder().decode(out));
+    }catch(e){}
+  }
+  return null;
+}
+
+function add(tag, props){
+  const el = Object.assign(document.createElement(tag), props);
+  info.appendChild(el);
+}
+
+async function unlock(code){
+  const turn = ++latest;
+  info.hidden = true;
+  info.replaceChildren();
+  status_.textContent = '';
+  if (!code) return;
+  const d = await decrypt(code);
+  if (turn !== latest) return;
+  if (!d){ status_.textContent = 'ACCESS DENIED'; return; }
+  add('h2', {textContent: d.n});
+  if (d.text) add('p', {textContent: d.text});
+  if (d.image) add('img', {src: d.image, alt: 'Recovered file ' + d.n});
+  if (d.audio) add('audio', {controls: true, src: d.audio});
+  info.hidden = false;
+  status_.textContent = 'ACCESS GRANTED';
+}
+
+function fromUrl(){
+  let code = location.hash.slice(1);
+  try{ code = decodeURIComponent(code); }catch(e){}
+  unlock(code.trim());
+}
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  let code = document.getElementById('code').value.trim();
+  if (code.includes('#')) code = code.slice(code.indexOf('#') + 1); // full URL pasted
+  unlock(code);
+});
+addEventListener('hashchange', fromUrl);
+fromUrl();
+</script>
+</body>
+</html>
